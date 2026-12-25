@@ -28,6 +28,29 @@ Closing the window keeps the program in the tray. Quit from the tray icon's righ
 
 **Latency:** the *Latency* switch only changes the engine's share (31.5 ms, 16.5 ms, or 1.5 ms with *No correction*, where pitch correction does not work). An audio interface with its own studio driver gives the lowest total.
 
+## Lowest latency
+The most useful steps come first. The delay is shown at the top of the window; check it after each step.
+
+1. **Pitch Correction panel → *Latency* list → *No correction*.** Switching the panel off with its toggle is not enough: the delay stays the same.
+2. **Noise → *Off*.** Every level adds 20–30 ms.
+3. ***Audio settings* → *Driver* → *Fast microphone***, *Buffer size* → *Automatic*. If you have an audio interface with its manufacturer's driver, try *Studio driver of the audio interface* with a small buffer instead.
+4. **Second microphone:** switch it off if you do not need it; it costs another 1.5 ms.
+5. **Use wired headphones.** Bluetooth adds its own delay, often more than 100 ms, which the program may not show.
+
+What it brings (one Windows 11 computer, noise suppression off, as reported by the drivers; yours will differ):
+
+| *Latency* | WASAPI shared | Fast microphone |
+|---|---|---|
+| Low latency | about 60 ms | about 48 ms |
+| **No correction** | about 45 ms | **about 34 ms** |
+
+**What you give up:**
+- **No correction:** the voice is not pulled to the notes; key, scale and all knobs of that panel do nothing. EQ, compressor, reverb, fun voices and the rest work.
+- **Noise off:** fans, keyboard and room noise are audible.
+- **Fast microphone** takes the whole microphone. Other programs cannot use it directly; choose CABLE Output in the chat. It does not work with every microphone; if it does not start, go back to *WASAPI shared*.
+- **A small buffer** may crackle, especially on a busy computer. If you hear crackling or the *Dropouts* counter grows, choose 4 or 5 ms.
+- **Other people** in a chat hear you later than you hear yourself: the cable, the chat program and the internet add their share. In conversation this is rarely noticeable, so for chat alone you need not give up noise suppression or correction.
+
 ## Plug-in
 ![VST Compatible](images/vst_compatible.png)
 

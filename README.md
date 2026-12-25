@@ -28,7 +28,10 @@ This needs a virtual audio cable, for example [VB-CABLE](https://vb-audio.com/Ca
 2. In Glosmira: *Audio settings* → *Second output* → **CABLE Input**.
 3. In the chat or game, choose **CABLE Output** as the microphone.
 
-The DAW plug-in and listening in headphones work without a cable.
+The DAW plug-in, listening in headphones and karaoke work without a cable.
+
+## Lowest latency
+Set *Latency* to **No correction**, *Noise* to **Off** and the driver to **Fast microphone**: about 34 ms instead of 60 ms on our test computer. The price: no pitch correction, no noise removal, and other programs cannot use that microphone directly. [Step by step, with all the trade-offs](docs/USER_GUIDE.en.md#lowest-latency).
 
 ## More
 
@@ -65,7 +68,10 @@ Status: tested on one Windows 11 computer and in plug-in test hosts; not yet tri
 2. В Glosmira: «Настройки звука» → «Второй выход» → **CABLE Input**.
 3. В чате или игре выберите микрофоном **CABLE Output**.
 
-Плагину в DAW и прослушиванию в наушниках кабель не нужен.
+Для плагина в DAW, прослушивания в наушниках и караоке кабель не нужен.
+
+### Самая маленькая задержка
+Выберите «Задержка» → **«Без коррекции»**, «Шумодав» → **«Выключен»**, «Драйвер» → **«Быстрый микрофон»**: на нашем компьютере вышло около 34 мс вместо 60. Цена: нет коррекции высоты и очистки шума, а другие программы не могут взять звук прямо с этого микрофона. [По шагам и со всеми ограничениями](docs/USER_GUIDE.ru.md#самая-маленькая-задержка).
 
 ### Ещё
 [Подробнее об установке](docs/INSTALL.ru.md) · [Руководство](docs/USER_GUIDE.ru.md) · [Проверка и ограничения](docs/TESTING.md)
