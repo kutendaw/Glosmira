@@ -30,6 +30,24 @@ This needs a virtual audio cable, for example [VB-CABLE](https://vb-audio.com/Ca
 
 The DAW plug-in, listening in headphones and karaoke work without a cable.
 
+## Audio interfaces
+<img src="docs/images/asio_compatible.png" alt="ASIO Compatible" width="130" align="left">
+
+**Driver: ASIO®** · in the standalone program
+
+If your audio interface has an ASIO driver, choose it in *Audio settings* → *Driver*. The microphone and the headphones then work through one device with short buffers, which usually means less delay than the standard Windows drivers.
+
+<br clear="left">
+
+Expected delay with ASIO (**an estimate, not a measurement**: 48 kHz, noise suppression off, a typical interface):
+
+| *Latency* | Buffer of 64 samples | Buffer of 128–256 samples |
+|---|---|---|
+| **No correction** | about 6–10 ms | about 9–18 ms |
+| Low latency | about 21–25 ms | about 24–33 ms |
+
+The real figure depends on the interface and its driver; we have not tested one yet. If you try it, please report the interface model, the buffer size and the delay shown at the top of the window in [Issues](https://github.com/kutendaw/Glosmira/issues).
+
 ## Lowest latency
 Set *Latency* to **No correction**, *Noise* to **Off** and the driver to **Fast microphone**: about 34 ms instead of 60 ms on our test computer. The price: no pitch correction, no noise removal, and other programs cannot use that microphone directly. [Step by step, with all the trade-offs](docs/USER_GUIDE.en.md#lowest-latency).
 
@@ -70,6 +88,24 @@ Status: tested on one Windows 11 computer and in plug-in test hosts; not yet tri
 
 Для плагина в DAW, прослушивания в наушниках и караоке кабель не нужен.
 
+### Звуковые интерфейсы
+<img src="docs/images/asio_compatible.png" alt="ASIO Compatible" width="130" align="left">
+
+**Драйвер: ASIO®** · в программе Glosmira
+
+Если у вашего звукового интерфейса есть драйвер ASIO, выберите его: «Настройки звука» → «Драйвер». Микрофон и наушники будут работать через одно устройство с короткими буферами, и задержка обычно меньше, чем со стандартными драйверами Windows.
+
+<br clear="left">
+
+Ожидаемая задержка через ASIO (**это расчёт, а не замер**: 48 кГц, шумодав выключен, обычный интерфейс):
+
+| «Задержка» | Буфер 64 | Буфер 128–256 |
+|---|---|---|
+| **Без коррекции** | около 6–10 мс | около 9–18 мс |
+| Низкая | около 21–25 мс | около 24–33 мс |
+
+Настоящая задержка зависит от интерфейса и его драйвера, на реальном оборудовании мы её ещё не проверяли. Если попробуете, напишите в [Issues](https://github.com/kutendaw/Glosmira/issues) модель интерфейса, размер буфера и задержку, которая показана вверху окна.
+
 ### Самая маленькая задержка
 Выберите «Задержка» → **«Без коррекции»**, «Шумодав» → **«Выключен»**, «Драйвер» → **«Быстрый микрофон»**: на нашем компьютере вышло около 34 мс вместо 60. Цена: нет коррекции высоты и очистки шума, а другие программы не могут взять звук прямо с этого микрофона. [По шагам и со всеми ограничениями](docs/USER_GUIDE.ru.md#самая-маленькая-задержка).
 
@@ -81,4 +117,4 @@ Status: tested on one Windows 11 computer and in plug-in test hosts; not yet tri
 ## Licence
 Copyright 2026 Glosmira contributors. [GNU AGPL, version 3 only](LICENSE), without any warranty. If you pass on the program or a modified version, you must offer its source code under the same licence. Components by others: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
-Glosmira is an independent project, not affiliated with, sponsored or endorsed by any other company or product. VST is a registered trademark of Steinberg Media Technologies GmbH.
+Glosmira is an independent project, not affiliated with, sponsored or endorsed by any other company or product. VST is a registered trademark of Steinberg Media Technologies GmbH. ASIO is a registered trademark of Steinberg Media Technologies GmbH.

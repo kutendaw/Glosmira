@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "LiveWindow.h"
 #include <BinaryData.h>
+#include <AppData.h>
 
 namespace vfapp
 {
@@ -20,7 +21,8 @@ SettingsPanel::SettingsPanel (LiveAudio& a, Settings& s) : audio (a), settings (
 {
     for (size_t i = 0; i < rows; ++i) { addAndMakeVisible (boxes[i]); addAndMakeVisible (labels[i]); labels[i].setFont (Look::font (15)); boxes[i].onChange = [this] { apply(); }; }
     note.setFont (Look::font (14)); note.setJustificationType (Justification::topLeft);
-    for (Component* c : std::initializer_list<Component*> { &note, &note2, &gain, &gainLabel, &hear, &tray, &minimised, &rescan, &panel, &reset, &close, &quit }) addAndMakeVisible (c); quit.onClick = [this] { if (onQuit) onQuit(); };
+    for (Component* c : std::initializer_list<Component*> { &note, &note2, &asioLogo, &gain, &gainLabel, &hear, &tray, &minimised, &rescan, &panel, &reset, &close, &quit }) addAndMakeVisible (c); quit.onClick = [this] { if (onQuit) onQuit(); };
+    asioLogo.setImage (ImageCache::getFromMemory (AppData::asio_compatible_png, AppData::asio_compatible_pngSize), RectanglePlacement::centred); asioLogo.setTitle ("ASIO Compatible"); asioLogo.setInterceptsMouseClicks (false, false);     // Steinberg asks for the logo wherever the driver is chosen
     tray.setToggleState (settings.get ("closeToTray", true), dontSendNotification); minimised.setToggleState (settings.get ("startMinimised", false), dontSendNotification);
     tray.onClick = [this] { settings.set ("closeToTray", tray.getToggleState()); settings.save(); }; minimised.onClick = [this] { settings.set ("startMinimised", minimised.getToggleState()); settings.save(); };
     gain.setColour (Slider::textBoxOutlineColourId, Colours::transparentBlack); note.setMinimumHorizontalScale (1); note2.setMinimumHorizontalScale (1);
@@ -100,8 +102,8 @@ void SettingsPanel::resized()
 {
     auto r = box (*this).reduced (24, 16); r.removeFromTop (36); for (const int i : rowOrder) { auto row = r.removeFromTop (33); labels[(size_t) i].setBounds (row.removeFromLeft (200)); boxes[(size_t) i].setBounds (row.withSizeKeepingCentre (row.getWidth(), 28)); }
     { auto row = r.removeFromTop (34); gainLabel.setBounds (row.removeFromLeft (200)); gain.setBounds (row); } note2.setBounds (r.removeFromTop (58)); hear.setBounds (r.removeFromTop (28));
-    r.removeFromTop (4); note.setBounds (r.removeFromTop (62)); tray.setBounds (r.removeFromTop (28)); minimised.setBounds (r.removeFromTop (28));
-    auto row = r.removeFromBottom (32); close.setBounds (row.removeFromRight (100)); reset.setBounds (row.removeFromLeft (230)); row.removeFromLeft (8); rescan.setBounds (row.removeFromLeft (150)); r.removeFromBottom (6); { auto low = r.removeFromBottom (28); panel.setBounds (low.removeFromLeft (230)); quit.setBounds (low.removeFromRight (200)); }
+    r.removeFromTop (4); note.setBounds (r.removeFromTop (62)); asioLogo.setBounds (r.withTrimmedLeft (r.getWidth() - 107).withHeight (100)); r.removeFromRight (120); tray.setBounds (r.removeFromTop (28)); minimised.setBounds (r.removeFromTop (28));
+    r = box (*this).reduced (24, 16); auto row = r.removeFromBottom (32); close.setBounds (row.removeFromRight (100)); reset.setBounds (row.removeFromLeft (230)); row.removeFromLeft (8); rescan.setBounds (row.removeFromLeft (150)); r.removeFromBottom (6); { auto low = r.removeFromBottom (28); panel.setBounds (low.removeFromLeft (230)); quit.setBounds (low.removeFromRight (200)); }
 }
 
 //============================================================================== mixer bar

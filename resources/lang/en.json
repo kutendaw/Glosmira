@@ -183,10 +183,10 @@
  "live.driver.shared": "WASAPI shared (recommended)",
  "live.driver.lowlatency": "WASAPI shared, low latency",
  "live.driver.exclusive": "WASAPI exclusive",
- "live.driver.asio": "Studio driver of the audio interface",
+ "live.driver.asio": "ASIO®",
  "live.note.shared": "Other apps, such as a karaoke player, can use the same output at the same time.",
  "live.note.exclusive": "Exclusive mode silences other apps on this output. Do not use it together with a karaoke player.",
- "live.note.asio": "Needs the driver made by the interface's manufacturer. Whether other apps can play at the same time also depends on it.",
+ "live.note.asio": "Needs the ASIO driver made by the interface's manufacturer. Whether other apps can play at the same time also depends on it.",
  "live.feedback": "Use headphones: with speakers the microphone can howl.",
  "live.stopped": "Stopped",
  "live.running": "Running",
@@ -325,5 +325,5 @@
   "mix.missing": "not connected or busy. The other one keeps working.",
   "mix.same": "Both microphones use the same channel. Choose another one in the settings.",
   "about.tip": "About and licence",
-  "about.text": "© 2026 Glosmira contributors.\n\nFree software under the GNU AGPL, version 3: you may use, share and change it under the terms of that licence. It comes WITHOUT ANY WARRANTY.\n\nThe source code is offered at the same place where you got the program. Licence and components by others: LICENSE.txt and THIRD_PARTY_NOTICES.txt in the program folder.\n\nPlug-in format: VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH."
+  "about.text": "© 2026 Glosmira contributors.\n\nFree software under the GNU AGPL, version 3: you may use, share and change it under the terms of that licence. It comes WITHOUT ANY WARRANTY.\n\nThe source code is offered at the same place where you got the program. Licence and components by others: LICENSE.txt and THIRD_PARTY_NOTICES.txt in the program folder.\n\nPlug-in format: VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH. Audio driver of the standalone program: ASIO®. ASIO is a registered trademark of Steinberg Media Technologies GmbH."
 }

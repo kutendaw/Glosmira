@@ -10,11 +10,11 @@ Closing the window keeps the program in the tray. Quit from the tray icon's righ
 
 **With a karaoke player:** both programs use the same output device; keep the driver on *WASAPI shared*. No virtual cable is needed. Exclusive mode would silence the player.
 
-**Chat and games:** install a virtual audio cable driver (a separate product by others), choose your real microphone and headphones explicitly, set *Second output* to CABLE Input and the microphone in the chat program to CABLE Output. While a second output is chosen, your voice is sent for as long as the app is open, and the Start button becomes *To headphones*, which affects only your headphones. If the headphones are unplugged, sending resumes after a short pause (not with the studio driver), and they are picked up again when they return. *To chat* mutes only the second output.
+**Chat and games:** install a virtual audio cable driver (a separate product by others), choose your real microphone and headphones explicitly, set *Second output* to CABLE Input and the microphone in the chat program to CABLE Output. While a second output is chosen, your voice is sent for as long as the app is open, and the Start button becomes *To headphones*, which affects only your headphones. If the headphones are unplugged, sending resumes after a short pause (not with an ASIO® driver), and they are picked up again when they return. *To chat* mutes only the second output.
 
 **Screen sharing with sound:** the cable is opened exclusively, so a stream does not capture your voice a second time; other programs cannot play into that CABLE input meanwhile. If the cable is busy, a warning appears at the top. Keep *To headphones* off while streaming, because a stream does capture your headphones.
 
-**Two microphones** (Glosmira only): *Audio settings* → *Second microphone*. With the studio driver of an audio interface both are channels of one interface; otherwise it may be another device or another channel. A bar appears with meters, volume, panorama, mute (M), solo (S) and noise suppression for each; *Microphone 1/2* switches the effect panel and *Both panels* shows them side by side. All effects and presets are separate. The voices are mixed to one stereo output through a common limiter (adds 1.5 ms); the second output gets the mono sum without panorama. If one microphone is unplugged the other keeps working (not with the studio driver, which is one device).
+**Two microphones** (Glosmira only): *Audio settings* → *Second microphone*. With the ASIO driver of an audio interface both are channels of one interface; otherwise it may be another device or another channel. A bar appears with meters, volume, panorama, mute (M), solo (S) and noise suppression for each; *Microphone 1/2* switches the effect panel and *Both panels* shows them side by side. All effects and presets are separate. The voices are mixed to one stereo output through a common limiter (adds 1.5 ms); the second output gets the mono sum without panorama. If one microphone is unplugged the other keeps working (not with ASIO, which is one device).
 
 **Fast microphone** (a driver choice): Glosmira takes the microphone for itself and reads it in 3 ms blocks, which saved about 12 ms in our measurement. Other sounds keep playing, but other programs cannot use that microphone directly. If it crackles, choose 4 or 5 ms.
 
@@ -26,14 +26,14 @@ Closing the window keeps the program in the tray. Quit from the tray icon's righ
 
 **Sample rate and buffer:** in *Audio settings*; *Automatic* is right almost always. In WASAPI shared mode any rate from 44.1 to 192 kHz and buffers of 10 to 40 ms are available. A larger buffer adds delay and helps only against crackling.
 
-**Latency:** the *Latency* switch only changes the engine's share (31.5 ms, 16.5 ms, or 1.5 ms with *No correction*, where pitch correction does not work). An audio interface with its own studio driver gives the lowest total.
+**Latency:** the *Latency* switch only changes the engine's share (31.5 ms, 16.5 ms, or 1.5 ms with *No correction*, where pitch correction does not work). An audio interface with its own ASIO driver usually gives the lowest total.
 
 ## Lowest latency
 The most useful steps come first. The delay is shown at the top of the window; check it after each step.
 
 1. **Pitch Correction panel → *Latency* list → *No correction*.** Switching the panel off with its toggle is not enough: the delay stays the same.
 2. **Noise → *Off*.** Every level adds 20–30 ms.
-3. ***Audio settings* → *Driver* → *Fast microphone***, *Buffer size* → *Automatic*. If you have an audio interface with its manufacturer's driver, try *Studio driver of the audio interface* with a small buffer instead.
+3. ***Audio settings* → *Driver* → *Fast microphone***, *Buffer size* → *Automatic*. If you have an audio interface with an ASIO driver, try *ASIO* with a small buffer instead.
 4. **Second microphone:** switch it off if you do not need it; it costs another 1.5 ms.
 5. **Use wired headphones.** Bluetooth adds its own delay, often more than 100 ms, which the program may not show.
 
@@ -43,6 +43,17 @@ What it brings (one Windows 11 computer, noise suppression off, as reported by t
 |---|---|---|
 | Low latency | about 60 ms | about 48 ms |
 | **No correction** | about 45 ms | **about 34 ms** |
+
+![ASIO Compatible](images/asio_compatible.png)
+
+Expected delay with ASIO (**an estimate, not a measurement**: 48 kHz, noise suppression off, a typical interface):
+
+| *Latency* | Buffer of 64 samples | Buffer of 128–256 samples |
+|---|---|---|
+| **No correction** | about 6–10 ms | about 9–18 ms |
+| Low latency | about 21–25 ms | about 24–33 ms |
+
+The real figure depends on the interface and its driver and has not been tested on real hardware yet; the window shows what your driver reports. ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
 **What you give up:**
 - **No correction:** the voice is not pulled to the notes; key, scale and all knobs of that panel do nothing. EQ, compressor, reverb, fun voices and the rest work.

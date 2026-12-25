@@ -17,7 +17,7 @@ public:
 private:
     void changeListenerCallback (juce::ChangeBroadcaster*) override { refresh(); }
     void refresh(); void apply();
-    LiveAudio& audio; Settings& settings; static constexpr size_t rows = 9; std::array<juce::ComboBox, rows> boxes; std::array<juce::Label, rows> labels; juce::Label note, note2, gainLabel; juce::Slider gain;
+    LiveAudio& audio; Settings& settings; static constexpr size_t rows = 9; std::array<juce::ComboBox, rows> boxes; std::array<juce::Label, rows> labels; juce::Label note, note2, gainLabel; juce::Slider gain; juce::ImageComponent asioLogo;
     juce::ToggleButton tray, minimised, hear; juce::TextButton rescan, panel, reset, close, quit; bool updating = false;
 };
 /** One microphone in the mixer bar: signal before and after processing, volume, panorama, mute, solo, noise suppression. */

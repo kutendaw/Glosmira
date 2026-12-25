@@ -17,12 +17,12 @@ Glosmira is licensed under the **GNU AGPL, version 3 only** (see `LICENSE`, in t
 
 The full texts are in `THIRD_PARTY_NOTICES.txt`; it must accompany the ready-made programs. The driver headers under GPLv3 may be combined with AGPLv3 code (section 13 of both licences). Because JUCE is used under the AGPL, Glosmira cannot be relicensed as closed source without a commercial JUCE licence and Steinberg's own agreement for the driver headers.
 
-## Trademark
-![VST Compatible](images/vst_compatible.png)
+## Trademarks
+![VST Compatible](images/vst_compatible.png) ![ASIO Compatible](images/asio_compatible.png)
 
-The plug-in format is VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH. The logo is Steinberg's official, unmodified artwork. The licence of Glosmira gives no rights to the name or the logo; anyone who uses them must follow [Steinberg's usage guidelines](https://steinbergmedia.github.io/vst3_dev_portal/pages/VST+3+Licensing/Usage+guidelines.html).
+The plug-in format is VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH. The program supports ASIO® drivers. ASIO is a registered trademark of Steinberg Media Technologies GmbH. The logos are Steinberg's official, unmodified artwork. The licence of Glosmira gives no rights to the names or the logos; anyone who uses them must follow Steinberg's guidelines for [VST](https://steinbergmedia.github.io/vst3_dev_portal/pages/VST+3+Licensing/Usage+guidelines.html) and [ASIO](https://github.com/audiosdk/asio).
 
 ## Publishing
 When publishing a ready-made program, publish the matching source code next to it (for example, the same tag on GitHub).
 
-Names of products by others are used only where a licence requires it or to say what a component is. Glosmira is not affiliated with, sponsored or endorsed by their owners.
+Names of products by others are used only where a licence requires it, to say what a component is or to state compatibility. Glosmira is not affiliated with, sponsored or endorsed by their owners.

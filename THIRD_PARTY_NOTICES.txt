@@ -63,6 +63,9 @@ The JUCE examples are licensed under the terms of the
 Steinberg audio driver SDK headers (GPL-3.0 option; the app)
 ====================================================================================================
 Used under the GNU General Public License, version 3. Full text: LICENSE-GPL-3.0.txt (in the source code: licenses/GPL-3.0.txt).
+The program supports ASIO® drivers. ASIO is a registered trademark of Steinberg Media Technologies GmbH.
+The "ASIO Compatible" logo in the program and the documentation is unmodified artwork from Steinberg's
+ASIO SDK (https://github.com/audiosdk/asio), used under the same GPL option. No trademark rights are granted.
 
 //-----------------------------------------------------------------------------
 // LICENSE
