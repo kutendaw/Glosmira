@@ -5,7 +5,7 @@ Real-time voice processing with natural pitch correction for Windows 10/11 (64-b
 ![Glosmira](docs/images/main_en.png)
 
 - **Glosmira**, a standalone program: microphone → effects → headphones, and optionally voice chat or games through a virtual audio cable. Up to two microphones, each with its own effects.
-- **Glosmira plug-in**: the same engine inside music software.
+- **Glosmira plug-in**: the same engine as an effect plug-in for your DAW (64-bit, Windows).
 
 Pitch correction, dynamic EQ, de-esser, compressor, saturation, doubler, delay, reverb, limiter; the program also has noise suppression and fun voices. Everything runs on your computer: no account, no network access, no recording.
 
@@ -21,7 +21,7 @@ Status: tested on one Windows 11 computer and in plug-in test hosts; not yet tri
 Обработка голоса в реальном времени с естественной коррекцией высоты. Бесплатно, с открытым кодом.
 
 - **Программа Glosmira**: микрофон → обработка → наушники, а через виртуальный аудиокабель ещё голосовой чат и игры. До двух микрофонов, у каждого свои эффекты.
-- **Плагин Glosmira**: тот же движок внутри музыкальных программ.
+- **Плагин Glosmira**: тот же движок как плагин эффектов для вашей DAW (64-bit, Windows).
 
 Всё работает на вашем компьютере: без регистрации, интернета и записи голоса.
 
