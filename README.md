@@ -9,7 +9,28 @@ Real-time voice processing with natural pitch correction for Windows 10/11 (64-b
 
 Pitch correction, dynamic EQ, de-esser, compressor, saturation, doubler, delay, reverb, limiter; the program also has noise suppression and fun voices. Everything runs on your computer: no account, no network access, no recording.
 
-**Install:** download the archive from *Releases*, unpack it and run `Install.cmd`. The program is not digitally signed, so Windows may show a warning. For voice chat and games you also need a virtual audio cable driver (a separate product by others, not included).
+## Plug-in for your DAW
+<img src="docs/images/vst_compatible.png" alt="VST Compatible" width="150" align="left">
+
+**Format: VST® 3** · 64-bit · Windows 10/11
+
+Put Glosmira first on the vocal track: natural pitch correction and the whole effect chain in one window. Almost every parameter can be automated, and the settings are saved with your project.
+
+<br clear="left">
+
+## Install
+Download the archive from [Releases](https://github.com/kutendaw/Glosmira/releases/latest), unpack it and run `Install.cmd`: it installs both the program and the plug-in. The program is not digitally signed, so Windows may show a warning.
+
+## Being heard in voice chat and games
+This needs a virtual audio cable, for example [VB-CABLE](https://vb-audio.com/Cable/). It is a separate product by another author, with its own terms, and is not included in Glosmira.
+
+1. Install the cable and restart the computer.
+2. In Glosmira: *Audio settings* → *Second output* → **CABLE Input**.
+3. In the chat or game, choose **CABLE Output** as the microphone.
+
+The DAW plug-in and listening in headphones work without a cable.
+
+## More
 
 [User guide](docs/USER_GUIDE.en.md) · [Building](docs/BUILD.md) · [Architecture](docs/ARCHITECTURE.md) · [Licences](docs/LICENSES.md) · [Tests and known limits (Russian)](docs/TESTING.md)
 
@@ -25,11 +46,33 @@ Status: tested on one Windows 11 computer and in plug-in test hosts; not yet tri
 
 Всё работает на вашем компьютере: без регистрации, интернета и записи голоса.
 
-**Установка:** скачайте архив из раздела *Releases*, распакуйте и запустите `Install.cmd`. [Подробнее](docs/INSTALL.ru.md) · [Руководство](docs/USER_GUIDE.ru.md) · [Проверка и ограничения](docs/TESTING.md)
+### Плагин для вашей DAW
+<img src="docs/images/vst_compatible.png" alt="VST Compatible" width="150" align="left">
+
+**Формат: VST® 3** · 64-bit · Windows 10/11
+
+Поставьте Glosmira первым эффектом на дорожку с голосом: естественная коррекция высоты и вся цепочка обработки в одном окне. Почти все параметры можно автоматизировать, а настройки сохраняются вместе с проектом.
+
+<br clear="left">
+
+### Установка
+Скачайте архив из раздела [Releases](https://github.com/kutendaw/Glosmira/releases/latest), распакуйте и запустите `Install.cmd`: он установит и программу, и плагин.
+
+### Чтобы вас слышали в чате и играх
+Нужен виртуальный аудиокабель, например [VB-CABLE](https://vb-audio.com/Cable/). Это отдельная программа другого автора со своими условиями, в Glosmira она не входит.
+
+1. Установите кабель и перезагрузите компьютер.
+2. В Glosmira: «Настройки звука» → «Второй выход» → **CABLE Input**.
+3. В чате или игре выберите микрофоном **CABLE Output**.
+
+Плагину в DAW и прослушиванию в наушниках кабель не нужен.
+
+### Ещё
+[Подробнее об установке](docs/INSTALL.ru.md) · [Руководство](docs/USER_GUIDE.ru.md) · [Проверка и ограничения](docs/TESTING.md)
 
 **Пользуйтесь ответственно.** Не обманывайте и не преследуйте людей с помощью изменённого голоса и не выдавайте себя за других. За соблюдение законов и правил сервисов отвечаете вы. (Это просьба, а не условие лицензии.)
 
 ## Licence
 Copyright 2026 Glosmira contributors. [GNU AGPL, version 3 only](LICENSE), without any warranty. If you pass on the program or a modified version, you must offer its source code under the same licence. Components by others: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
-Glosmira is an independent project, not affiliated with, sponsored or endorsed by any other company or product.
+Glosmira is an independent project, not affiliated with, sponsored or endorsed by any other company or product. VST is a registered trademark of Steinberg Media Technologies GmbH.

@@ -29,6 +29,10 @@ Closing the window keeps the program in the tray. Quit from the tray icon's righ
 **Latency:** the *Latency* switch only changes the engine's share (31.5 ms, 16.5 ms, or 1.5 ms with *No correction*, where pitch correction does not work). An audio interface with its own studio driver gives the lowest total.
 
 ## Plug-in
+![VST Compatible](images/vst_compatible.png)
+
+Format: VST® 3, 64-bit. VST is a registered trademark of Steinberg Media Technologies GmbH.
+
 Insert Glosmira first on the vocal track. Every parameter except the latency mode can be automated. Settings are saved with the project.
 
 ## Pitch correction

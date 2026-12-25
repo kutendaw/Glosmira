@@ -325,5 +325,5 @@
   "mix.missing": "not connected or busy. The other one keeps working.",
   "mix.same": "Both microphones use the same channel. Choose another one in the settings.",
   "about.tip": "About and licence",
-  "about.text": "© 2026 Glosmira contributors.\n\nFree software under the GNU AGPL, version 3: you may use, share and change it under the terms of that licence. It comes WITHOUT ANY WARRANTY.\n\nThe source code is offered at the same place where you got the program. Licence and components by others: LICENSE.txt and THIRD_PARTY_NOTICES.txt in the program folder."
+  "about.text": "© 2026 Glosmira contributors.\n\nFree software under the GNU AGPL, version 3: you may use, share and change it under the terms of that licence. It comes WITHOUT ANY WARRANTY.\n\nThe source code is offered at the same place where you got the program. Licence and components by others: LICENSE.txt and THIRD_PARTY_NOTICES.txt in the program folder.\n\nPlug-in format: VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH."
 }

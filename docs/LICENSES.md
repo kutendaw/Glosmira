@@ -17,6 +17,12 @@ Glosmira is licensed under the **GNU AGPL, version 3 only** (see `LICENSE`, in t
 
 The full texts are in `THIRD_PARTY_NOTICES.txt`; it must accompany the ready-made programs. The driver headers under GPLv3 may be combined with AGPLv3 code (section 13 of both licences). Because JUCE is used under the AGPL, Glosmira cannot be relicensed as closed source without a commercial JUCE licence and Steinberg's own agreement for the driver headers.
 
+## Trademark
+![VST Compatible](images/vst_compatible.png)
+
+The plug-in format is VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH. The logo is Steinberg's official, unmodified artwork. The licence of Glosmira gives no rights to the name or the logo; anyone who uses them must follow [Steinberg's usage guidelines](https://steinbergmedia.github.io/vst3_dev_portal/pages/VST+3+Licensing/Usage+guidelines.html).
+
+## Publishing
 When publishing a ready-made program, publish the matching source code next to it (for example, the same tag on GitHub).
 
 Names of products by others are used only where a licence requires it or to say what a component is. Glosmira is not affiliated with, sponsored or endorsed by their owners.

@@ -16,6 +16,8 @@ copy /y docs\USER_GUIDE.en.md dist\ >nul
 copy /y docs\INSTALL.ru.md dist\ >nul
 copy /y docs\LICENSES.md dist\ >nul
 copy /y THIRD_PARTY_NOTICES.txt dist\ >nul
+if not exist dist\images mkdir dist\images
+copy /y docs\images\vst_compatible.png dist\images\ >nul || exit /b 1
 rem The plug-in is often copied alone, so it carries the licences too.
 for %%f in (LICENSE.txt LICENSE-GPL-3.0.txt THIRD_PARTY_NOTICES.txt) do copy /y dist\%%f dist\Glosmira.vst3\Contents\Resources\ >nul
 echo dist is ready.

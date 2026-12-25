@@ -98,7 +98,7 @@ TEST_CASE ("The i button shows version, licence and warranty", "[ui]")
         pump (100); AlertWindow* w = nullptr;
         const std::function<void (Component&)> look = [&] (Component& c) { if (auto* x = dynamic_cast<AlertWindow*> (&c)) w = x; for (auto* k : c.getChildren()) look (*k); };
         for (int i = 0; i < Desktop::getInstance().getNumComponents(); ++i) look (*Desktop::getInstance().getComponent (i));
-        REQUIRE (w != nullptr); CHECK (w->getName().startsWith ("Glosmira 1")); CHECK (tr ("about.text").contains ("AGPL"));
+        REQUIRE (w != nullptr); CHECK (w->getName().startsWith ("Glosmira 1")); CHECK (tr ("about.text").contains ("AGPL")); CHECK (tr ("about.text").contains ("Steinberg Media Technologies GmbH"));
         const auto f = File (VF_SHOT_DIR).getChildFile ("about_" + lang + ".png"); f.deleteFile(); { FileOutputStream o (f); PNGImageFormat().writeImageToStream (w->createComponentSnapshot (w->getLocalBounds()), o); } CHECK (f.getSize() > 5000);
         w->exitModalState (0); pump (100);
     }

@@ -113,6 +113,11 @@ compatible logos.
 ====================================================================================================
 Steinberg plug-in SDK 3.8.0 (MIT)
 ====================================================================================================
+The plug-in format is VST® 3. VST is a registered trademark of Steinberg Media Technologies GmbH.
+The "VST Compatible" logo in the documentation is unmodified artwork from Steinberg's vst3_doc
+repository, Copyright (c) 2026, Steinberg Media Technologies GmbH, under the same MIT text as below.
+No trademark rights are granted.
+
 //-----------------------------------------------------------------------------
 MIT License
 
