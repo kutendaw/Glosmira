@@ -1,0 +1,110 @@
+// SPDX-FileCopyrightText: 2026 Glosmira contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+#include "Parameters.h"
+#include <algorithm>
+
+namespace vf
+{
+const std::array<ParamSpec, (size_t) numParams>& paramSpecs() noexcept
+{
+    static constexpr std::array<ParamSpec, (size_t) numParams> s {{
+        { P::inputGain, "inputGain", "Input Gain", Kind::real, Unit::dB, -24.0f, 24.0f, 0.0f, 0.0f, "" },
+        { P::outputGain, "outputGain", "Output Gain", Kind::real, Unit::dB, -24.0f, 24.0f, 0.0f, 0.0f, "" },
+        { P::dryWet, "dryWet", "Dry/Wet", Kind::real, Unit::percent, 0.0f, 100.0f, 100.0f, 0.0f, "" },
+        { P::bypass, "bypass", "Bypass", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::latencyMode, "latencyMode", "Latency Mode", Kind::choice, Unit::none, 0.0f, 2.0f, 0.0f, 0.0f, "High Quality|Low Latency|No Correction" },
+        { P::pitchOn, "pitchOn", "Pitch On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::pitchAmount, "pitchAmount", "Correction Amount", Kind::real, Unit::percent, 0.0f, 200.0f, 85.0f, 0.0f, "" },
+        { P::pitchSpeed, "pitchSpeed", "Correction Speed", Kind::real, Unit::percent, 0.0f, 100.0f, 55.0f, 0.0f, "" },
+        { P::pitchHumanize, "pitchHumanize", "Humanize", Kind::real, Unit::percent, 0.0f, 100.0f, 25.0f, 0.0f, "" },
+        { P::pitchVibrato, "pitchVibrato", "Vibrato Preservation", Kind::real, Unit::percent, 0.0f, 100.0f, 100.0f, 0.0f, "" },
+        { P::pitchTransition, "pitchTransition", "Transition Smoothness", Kind::real, Unit::percent, 0.0f, 100.0f, 40.0f, 0.0f, "" },
+        { P::pitchKey, "pitchKey", "Key", Kind::choice, Unit::none, 0.0f, 11.0f, 0.0f, 0.0f, "C|C#|D|D#|E|F|F#|G|G#|A|A#|B" },
+        { P::pitchScale, "pitchScale", "Scale", Kind::choice, Unit::none, 0.0f, 2.0f, 2.0f, 0.0f, "Major|Minor|Chromatic" },
+        { P::eqOn, "eqOn", "EQ On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::hpfOn, "hpfOn", "High-Pass On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::hpfFreq, "hpfFreq", "High-Pass Frequency", Kind::real, Unit::Hz, 20.0f, 500.0f, 80.0f, 100.0f, "" },
+        { P::lpfOn, "lpfOn", "Low-Pass On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::lpfFreq, "lpfFreq", "Low-Pass Frequency", Kind::real, Unit::Hz, 2000.0f, 20000.0f, 16000.0f, 9000.0f, "" },
+        { P::b1On, "b1On", "Low Shelf On", Kind::toggle, Unit::none, 0.0f, 1.0f, 1.0f, 0.0f, "" },
+        { P::b1Freq, "b1Freq", "Low Shelf Frequency", Kind::real, Unit::Hz, 20.0f, 20000.0f, 150.0f, 800.0f, "" },
+        { P::b1Gain, "b1Gain", "Low Shelf Gain", Kind::real, Unit::dB, -18.0f, 18.0f, 0.0f, 0.0f, "" },
+        { P::b1Q, "b1Q", "Low Shelf Q", Kind::real, Unit::none, 0.2f, 10.0f, 0.7f, 1.2f, "" },
+        { P::b2On, "b2On", "Band 2 On", Kind::toggle, Unit::none, 0.0f, 1.0f, 1.0f, 0.0f, "" },
+        { P::b2Freq, "b2Freq", "Band 2 Frequency", Kind::real, Unit::Hz, 20.0f, 20000.0f, 400.0f, 800.0f, "" },
+        { P::b2Gain, "b2Gain", "Band 2 Gain", Kind::real, Unit::dB, -18.0f, 18.0f, 0.0f, 0.0f, "" },
+        { P::b2Q, "b2Q", "Band 2 Q", Kind::real, Unit::none, 0.2f, 10.0f, 1.0f, 1.2f, "" },
+        { P::b3On, "b3On", "Band 3 On", Kind::toggle, Unit::none, 0.0f, 1.0f, 1.0f, 0.0f, "" },
+        { P::b3Freq, "b3Freq", "Band 3 Frequency", Kind::real, Unit::Hz, 20.0f, 20000.0f, 1200.0f, 800.0f, "" },
+        { P::b3Gain, "b3Gain", "Band 3 Gain", Kind::real, Unit::dB, -18.0f, 18.0f, 0.0f, 0.0f, "" },
+        { P::b3Q, "b3Q", "Band 3 Q", Kind::real, Unit::none, 0.2f, 10.0f, 1.0f, 1.2f, "" },
+        { P::b4On, "b4On", "Band 4 On", Kind::toggle, Unit::none, 0.0f, 1.0f, 1.0f, 0.0f, "" },
+        { P::b4Freq, "b4Freq", "Band 4 Frequency", Kind::real, Unit::Hz, 20.0f, 20000.0f, 3500.0f, 800.0f, "" },
+        { P::b4Gain, "b4Gain", "Band 4 Gain", Kind::real, Unit::dB, -18.0f, 18.0f, 0.0f, 0.0f, "" },
+        { P::b4Q, "b4Q", "Band 4 Q", Kind::real, Unit::none, 0.2f, 10.0f, 1.0f, 1.2f, "" },
+        { P::b5On, "b5On", "High Shelf On", Kind::toggle, Unit::none, 0.0f, 1.0f, 1.0f, 0.0f, "" },
+        { P::b5Freq, "b5Freq", "High Shelf Frequency", Kind::real, Unit::Hz, 20.0f, 20000.0f, 10000.0f, 800.0f, "" },
+        { P::b5Gain, "b5Gain", "High Shelf Gain", Kind::real, Unit::dB, -18.0f, 18.0f, 0.0f, 0.0f, "" },
+        { P::b5Q, "b5Q", "High Shelf Q", Kind::real, Unit::none, 0.2f, 10.0f, 0.7f, 1.2f, "" },
+        { P::deessOn, "deessOn", "De-Esser On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::deessFreq, "deessFreq", "De-Esser Frequency", Kind::real, Unit::Hz, 3000.0f, 12000.0f, 6000.0f, 6000.0f, "" },
+        { P::deessThreshold, "deessThreshold", "De-Esser Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -32.0f, 0.0f, "" },
+        { P::deessReduction, "deessReduction", "De-Esser Reduction", Kind::real, Unit::dB, 0.0f, 24.0f, 8.0f, 0.0f, "" },
+        { P::deessIntensity, "deessIntensity", "De-Esser Intensity", Kind::real, Unit::percent, 0.0f, 100.0f, 50.0f, 0.0f, "" },
+        { P::compOn, "compOn", "Compressor On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::compThreshold, "compThreshold", "Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -20.0f, 0.0f, "" },
+        { P::compRatio, "compRatio", "Ratio", Kind::real, Unit::ratio, 1.0f, 20.0f, 3.0f, 4.0f, "" },
+        { P::compAttack, "compAttack", "Attack", Kind::real, Unit::ms, 0.1f, 100.0f, 10.0f, 10.0f, "" },
+        { P::compRelease, "compRelease", "Release", Kind::real, Unit::ms, 10.0f, 1000.0f, 120.0f, 150.0f, "" },
+        { P::compKnee, "compKnee", "Knee", Kind::real, Unit::dB, 0.0f, 24.0f, 8.0f, 0.0f, "" },
+        { P::compMakeup, "compMakeup", "Makeup Gain", Kind::real, Unit::dB, 0.0f, 24.0f, 0.0f, 0.0f, "" },
+        { P::satOn, "satOn", "Saturation On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::satDrive, "satDrive", "Drive", Kind::real, Unit::percent, 0.0f, 100.0f, 20.0f, 0.0f, "" },
+        { P::satHarmonics, "satHarmonics", "Harmonics", Kind::real, Unit::percent, 0.0f, 100.0f, 30.0f, 0.0f, "" },
+        { P::satLevel, "satLevel", "Saturation Level", Kind::real, Unit::dB, -12.0f, 12.0f, 0.0f, 0.0f, "" },
+        { P::doublerOn, "doublerOn", "Doubler On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::doublerLevel, "doublerLevel", "Doubler Level", Kind::real, Unit::percent, 0.0f, 100.0f, 35.0f, 0.0f, "" },
+        { P::doublerWidth, "doublerWidth", "Doubler Width", Kind::real, Unit::percent, 0.0f, 100.0f, 90.0f, 0.0f, "" },
+        { P::doublerDetune, "doublerDetune", "Doubler Detune", Kind::real, Unit::percent, 0.0f, 100.0f, 45.0f, 0.0f, "" },
+        { P::delayOn, "delayOn", "Delay On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::delayTime, "delayTime", "Delay Time", Kind::real, Unit::ms, 1.0f, 2000.0f, 350.0f, 350.0f, "" },
+        { P::delaySync, "delaySync", "Tempo Sync", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::delayDivision, "delayDivision", "Delay Division", Kind::choice, Unit::none, 0.0f, 9.0f, 4.0f, 0.0f, "1/1|1/2|1/2T|1/4D|1/4|1/4T|1/8D|1/8|1/8T|1/16" },
+        { P::delayFeedback, "delayFeedback", "Delay Feedback", Kind::real, Unit::percent, 0.0f, 95.0f, 25.0f, 0.0f, "" },
+        { P::delayMix, "delayMix", "Delay Mix", Kind::real, Unit::percent, 0.0f, 100.0f, 15.0f, 0.0f, "" },
+        { P::reverbOn, "reverbOn", "Reverb On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::reverbSize, "reverbSize", "Room Size", Kind::real, Unit::percent, 0.0f, 100.0f, 50.0f, 0.0f, "" },
+        { P::reverbDecay, "reverbDecay", "Decay", Kind::real, Unit::seconds, 0.2f, 10.0f, 1.6f, 2.0f, "" },
+        { P::reverbPreDelay, "reverbPreDelay", "Pre-Delay", Kind::real, Unit::ms, 0.0f, 200.0f, 20.0f, 50.0f, "" },
+        { P::reverbDamping, "reverbDamping", "Damping", Kind::real, Unit::percent, 0.0f, 100.0f, 45.0f, 0.0f, "" },
+        { P::reverbMix, "reverbMix", "Reverb Mix", Kind::real, Unit::percent, 0.0f, 100.0f, 15.0f, 0.0f, "" },
+        { P::limiterOn, "limiterOn", "Limiter On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::limiterCeiling, "limiterCeiling", "Ceiling", Kind::real, Unit::dB, -12.0f, 0.0f, -1.0f, 0.0f, "" },
+        { P::funOn, "funOn", "Fun On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::funTone, "funTone", "Fun Voice Tone", Kind::real, Unit::none, -12.0f, 12.0f, 0.0f, 0.0f, "" },
+        { P::funCrush, "funCrush", "Fun Digital Crush", Kind::real, Unit::percent, 0.0f, 100.0f, 30.0f, 0.0f, "" },
+        { P::funNoise, "funNoise", "Fun Noise", Kind::real, Unit::percent, 0.0f, 100.0f, 20.0f, 0.0f, "" },
+        { P::funChop, "funChop", "Fun Chop Depth", Kind::real, Unit::percent, 0.0f, 100.0f, 0.0f, 0.0f, "" },
+        { P::funChopRate, "funChopRate", "Fun Chop Rate", Kind::real, Unit::Hz, 1.0f, 100.0f, 11.0f, 15.0f, "" },
+        { P::funDrop, "funDrop", "Fun Dropouts", Kind::real, Unit::percent, 0.0f, 100.0f, 0.0f, 0.0f, "" },
+        { P::b1Auto, "b1Auto", "Low Shelf Auto", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::b1Thr, "b1Thr", "Low Shelf Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
+        { P::b2Auto, "b2Auto", "Band 2 Auto", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::b2Thr, "b2Thr", "Band 2 Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
+        { P::b3Auto, "b3Auto", "Band 3 Auto", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::b3Thr, "b3Thr", "Band 3 Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
+        { P::b4Auto, "b4Auto", "Band 4 Auto", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::b4Thr, "b4Thr", "Band 4 Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
+        { P::b5Auto, "b5Auto", "High Shelf Auto", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::b5Thr, "b5Thr", "High Shelf Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
+    }};
+    return s;
+}
+
+float sanitise (P p, float x) noexcept
+{
+    const auto& s = spec (p);
+    if (! std::isfinite (x)) return s.def;
+    return std::clamp (x, s.min, s.max);
+}
+} // namespace vf

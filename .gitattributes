@@ -1,0 +1,6 @@
+* text=auto
+*.cmd text eol=crlf
+*.lib binary
+*.png binary
+*.gz binary
+external/** -text linguist-vendored
