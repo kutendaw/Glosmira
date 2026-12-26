@@ -48,7 +48,7 @@ const std::array<ParamSpec, (size_t) numParams>& paramSpecs() noexcept
         { P::b5Q, "b5Q", "High Shelf Q", Kind::real, Unit::none, 0.2f, 10.0f, 0.7f, 1.2f, "" },
         { P::deessOn, "deessOn", "De-Esser On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
         { P::deessFreq, "deessFreq", "De-Esser Frequency", Kind::real, Unit::Hz, 3000.0f, 12000.0f, 6000.0f, 6000.0f, "" },
-        { P::deessThreshold, "deessThreshold", "De-Esser Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -32.0f, 0.0f, "" },
+        { P::deessThreshold, "deessThreshold", "De-Esser Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -42.0f, 0.0f, "" },
         { P::deessReduction, "deessReduction", "De-Esser Reduction", Kind::real, Unit::dB, 0.0f, 24.0f, 8.0f, 0.0f, "" },
         { P::deessIntensity, "deessIntensity", "De-Esser Intensity", Kind::real, Unit::percent, 0.0f, 100.0f, 50.0f, 0.0f, "" },
         { P::compOn, "compOn", "Compressor On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
@@ -97,6 +97,14 @@ const std::array<ParamSpec, (size_t) numParams>& paramSpecs() noexcept
         { P::b4Thr, "b4Thr", "Band 4 Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
         { P::b5Auto, "b5Auto", "High Shelf Auto", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
         { P::b5Thr, "b5Thr", "High Shelf Threshold", Kind::real, Unit::dB, -60.0f, 0.0f, -30.0f, 0.0f, "" },
+        { P::formant, "formant", "Timbre", Kind::real, Unit::percent, -100.0f, 100.0f, 0.0f, 0.0f, "" },
+        { P::harmOn, "harmOn", "Harmony On", Kind::toggle, Unit::none, 0.0f, 1.0f, 0.0f, 0.0f, "" },
+        { P::harm1, "harm1", "Harmony 1", Kind::choice, Unit::none, 0.0f, 10.0f, 6.0f, 0.0f, "Off|Octave Down|Sixth Down|Fifth Down|Fourth Down|Third Down|Third Up|Fourth Up|Fifth Up|Sixth Up|Octave Up" },
+        { P::harm1Level, "harm1Level", "Harmony 1 Level", Kind::real, Unit::percent, 0.0f, 100.0f, 50.0f, 0.0f, "" },
+        { P::harm2, "harm2", "Harmony 2", Kind::choice, Unit::none, 0.0f, 10.0f, 0.0f, 0.0f, "Off|Octave Down|Sixth Down|Fifth Down|Fourth Down|Third Down|Third Up|Fourth Up|Fifth Up|Sixth Up|Octave Up" },
+        { P::harm2Level, "harm2Level", "Harmony 2 Level", Kind::real, Unit::percent, 0.0f, 100.0f, 50.0f, 0.0f, "" },
+        { P::harmWidth, "harmWidth", "Harmony Width", Kind::real, Unit::percent, 0.0f, 100.0f, 60.0f, 0.0f, "" },
+        { P::harmHuman, "harmHuman", "Harmony Humanize", Kind::real, Unit::percent, 0.0f, 100.0f, 35.0f, 0.0f, "" },
     }};
     return s;
 }

@@ -80,7 +80,7 @@ void Denoiser::process (float* x, int n) noexcept
     if (! active) { restart(); active = true; blend.snap (0); }
     for (int from = 0; from < n; )                          // chunks keep the histories within bounds
     {
-        const int k = std::min (n - from, 2048); for (int i = 0; i < k; ++i) in.write (written + i, x[from + i]);
+        const int k = std::min (n - from, 2048); for (int i = 0; i < k; ++i) { if (! std::isfinite (x[from + i])) x[from + i] = 0; in.write (written + i, x[from + i]); }       // a broken sample would silence the network for good
         written += k; while (native ? made + frame <= written : (double) (made + frame) * ratio + down.half + 1 < (double) written) runFrame();
         if (aligned && made < written) { aligned = false; extra = frame; delayMs = (inner + extra) / 48.0; warm = std::max (warm, 2 * frame); }     // an unexpected block size
         for (int i = 0; i < k; ++i)

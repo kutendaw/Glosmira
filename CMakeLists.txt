@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Glosmira contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 cmake_minimum_required(VERSION 3.22)
-project(Glosmira VERSION 1.0.2 LANGUAGES C CXX)
+project(Glosmira VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,7 +16,7 @@ endif()
 # ---- DSP core: no JUCE, no UI ------------------------------------------------------------
 add_library(vf_core STATIC
   core/dsp/Effects.cpp core/pitch/PitchDetector.cpp core/pitch/PitchCorrector.cpp
-  core/pitch/PsolaShifter.cpp core/engine/Parameters.cpp core/engine/VocalEngine.cpp)
+  core/pitch/PsolaShifter.cpp core/pitch/Harmony.cpp core/engine/Parameters.cpp core/engine/VocalEngine.cpp)
 target_include_directories(vf_core PUBLIC core)
 if(MSVC)
   target_compile_options(vf_core PRIVATE /W4 /fp:contract)
@@ -46,7 +46,7 @@ if(GLOSMIRA_BUILD_APPS)
 endif()
 
 if(GLOSMIRA_BUILD_TESTS)
-  add_executable(vf_core_tests tests/PitchTests.cpp tests/EffectTests.cpp tests/EngineTests.cpp)
+  add_executable(vf_core_tests tests/PitchTests.cpp tests/HarmonyTests.cpp tests/EffectTests.cpp tests/EngineTests.cpp)
   target_link_libraries(vf_core_tests PRIVATE vf_core catch2)
   foreach(tag pitch effects engine)
     add_test(NAME core_${tag} COMMAND vf_core_tests "[${tag}]")

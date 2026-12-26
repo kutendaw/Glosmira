@@ -7,7 +7,7 @@ Real-time voice processing with natural pitch correction for Windows 10/11 (64-b
 - **Glosmira**, a standalone program: microphone → effects → headphones, and optionally voice chat or games through a virtual audio cable. Up to two microphones, each with its own effects.
 - **Glosmira plug-in**: the same engine as an effect plug-in for your DAW (64-bit, Windows).
 
-Pitch correction, dynamic EQ, de-esser, compressor, saturation, doubler, delay, reverb, limiter; the program also has noise suppression and fun voices. Everything runs on your computer: no account, no network access, no recording.
+Pitch correction, harmony voices, voice size (formants), dynamic EQ, de-esser, compressor, saturation, doubler, delay, reverb, limiter; undo and redo; the program also has noise suppression and fun voices. Everything runs on your computer: no account, no network access, no recording.
 
 ## Plug-in for your DAW
 <img src="docs/images/vst_compatible.png" alt="VST Compatible" width="150" align="left">
@@ -65,7 +65,7 @@ Status: tested on one Windows 11 computer and in plug-in test hosts; not yet tri
 - **Программа Glosmira**: микрофон → обработка → наушники, а через виртуальный аудиокабель ещё голосовой чат и игры. До двух микрофонов, у каждого свои эффекты.
 - **Плагин Glosmira**: тот же движок как плагин эффектов для вашей DAW (64-bit, Windows).
 
-Всё работает на вашем компьютере: без регистрации, интернета и записи голоса.
+Коррекция высоты, гармонии (бэк-вокал из вашего же голоса), тембр, эквалайзер, де-эссер, компрессор, сатурация, дублер, эхо, реверберация, лимитер, отмена действий; в программе ещё шумодав и забавные голоса. Всё работает на вашем компьютере: без регистрации, интернета и записи голоса.
 
 ### Плагин для вашей DAW
 <img src="docs/images/vst_compatible.png" alt="VST Compatible" width="150" align="left">

@@ -24,6 +24,7 @@ enum class P : int
     limiterOn, limiterCeiling,
     funOn, funTone, funCrush, funNoise, funChop, funChopRate, funDrop,
     b1Auto, b1Thr, b2Auto, b2Thr, b3Auto, b3Thr, b4Auto, b4Thr, b5Auto, b5Thr,     // dynamic EQ
+    formant, harmOn, harm1, harm1Level, harm2, harm2Level, harmWidth, harmHuman,
     count
 };
 inline constexpr int numParams = (int) P::count;

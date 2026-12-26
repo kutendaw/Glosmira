@@ -6,7 +6,7 @@ juce_add_binary_data(vf_resources HEADER_NAME BinaryData.h NAMESPACE BinaryData
 # The program only: shown in the audio settings, where the driver is chosen.
 juce_add_binary_data(vf_app_resources HEADER_NAME AppData.h NAMESPACE AppData SOURCES ${CMAKE_SOURCE_DIR}/docs/images/asio_compatible.png)
 
-set(VF_SHARED shared/Storage.cpp shared/Strings.cpp shared/Presets.cpp shared/Processor.cpp shared/Widgets.cpp shared/MainView.cpp)
+set(VF_SHARED shared/Storage.cpp shared/Strings.cpp shared/Presets.cpp shared/Processor.cpp shared/Steps.cpp shared/Widgets.cpp shared/MainView.cpp)
 set(VF_DEFS VF_VERSION="${PROJECT_VERSION}" JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_STRICT_REFCOUNTEDPOINTER=1 _CRT_SECURE_NO_WARNINGS)
 set(VF_LIBS vf_core vf_resources juce::juce_audio_utils juce::juce_gui_extra)
 set(VF_FLAGS juce::juce_recommended_config_flags juce::juce_recommended_lto_flags)
@@ -38,7 +38,7 @@ add_custom_target(app DEPENDS GlosmiraApp)
 
 if(GLOSMIRA_BUILD_TESTS)
   juce_add_console_app(vf_app_tests PRODUCT_NAME "vf_app_tests")
-  target_sources(vf_app_tests PRIVATE ${VF_SHARED} live/Denoiser.cpp live/LiveAudio.cpp live/LiveWindow.cpp tests/AppTests.cpp tests/DualTests.cpp tests/PreciseSleep.cpp)
+  target_sources(vf_app_tests PRIVATE ${VF_SHARED} live/Denoiser.cpp live/LiveAudio.cpp live/LiveWindow.cpp tests/AppTests.cpp tests/DualTests.cpp tests/StepTests.cpp tests/PreciseSleep.cpp)
   target_include_directories(vf_app_tests PRIVATE shared live)
   target_compile_definitions(vf_app_tests PRIVATE ${VF_DEFS} JUCE_ASIO=1 JUCE_WASAPI=1 JUCE_DIRECTSOUND=0 JUCE_PLUGINHOST_VST3=1 JUCE_MODAL_LOOPS_PERMITTED=1
     VF_VST3_PATH="${CMAKE_BINARY_DIR}/Glosmira_artefacts/$<CONFIG>/VST3/Glosmira.vst3" VF_SHOT_DIR="${CMAKE_BINARY_DIR}/screenshots")

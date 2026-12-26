@@ -67,7 +67,7 @@ private:
         for (auto* p : { processor.get(), processorB.get() })
         {
             MemoryBlock m; if (m.fromBase64Encoding (settings->get (p == processor.get() ? "state" : "state2").toString()) && m.getSize() > 0) p->setStateInformation (m.getData(), (int) m.getSize());
-            else p->setValue (vf::P::latencyMode, 1);                // first run: monitoring latency matters most
+            else { p->setValue (vf::P::latencyMode, 1); p->steps.clear(); }       // first run: monitoring latency matters most
         }
     }
     void saveSession()
@@ -91,7 +91,7 @@ private:
         box = std::make_unique<ScopedMessageBox> (AlertWindow::showScopedAsync (MessageBoxOptions().withIconType (MessageBoxIconType::QuestionIcon).withTitle ("Glosmira").withMessage (tr ("live.confirmReset")).withButton (tr ("button.reset"), 1).withButton (tr ("button.cancel"), 0), [this] (int r)
         {
             if (r != 1) return; const auto lang = Strings::get().language(); audio->stop(); settings->resetToDefaults(); settings->set ("language", lang);
-            for (auto* p : { processor.get(), processorB.get() }) { for (const auto& s : vf::paramSpecs()) p->setValue (s.id, s.def); p->setValue (vf::P::latencyMode, 1); p->presetName = {}; } audio->setConfig ({}); applySend(); window->content().openSettings (false); saveSession();
+            for (auto* p : { processor.get(), processorB.get() }) { for (const auto& s : vf::paramSpecs()) p->setValue (s.id, s.def); p->setValue (vf::P::latencyMode, 1); p->presetName = {}; p->steps.clear(); } audio->setConfig ({}); applySend(); window->content().openSettings (false); saveSession();
         }));
     }
     std::unique_ptr<Settings> settings; std::unique_ptr<Processor> processor, processorB; std::unique_ptr<LiveAudio> audio; std::unique_ptr<Tray> tray; std::unique_ptr<LiveWindow> window; std::unique_ptr<ScopedMessageBox> box;

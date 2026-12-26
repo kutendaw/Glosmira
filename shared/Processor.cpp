@@ -64,7 +64,7 @@ Processor::Processor (bool withFun)
         params[(size_t) s.id] = state.getParameter (s.key);
         raw[(size_t) s.id] = state.getRawParameterValue (s.key);
     }
-    state.addParameterListener (vf::spec (P::latencyMode).key, this);
+    state.addParameterListener (vf::spec (P::latencyMode).key, this); steps.attach();
 }
 Processor::~Processor() { state.removeParameterListener (vf::spec (P::latencyMode).key, this); cancelPendingUpdate(); }
 
@@ -135,6 +135,9 @@ double Processor::getTailLengthSeconds() const
 void Processor::getStateInformation (MemoryBlock& d)
 {
     auto copy = state.copyState();
+    for (auto child : copy)                                                          // a setting still at its default may have no number yet
+        for (const auto& s : vf::paramSpecs())
+            if (! child.hasProperty ("value") && has (s.id) && child["id"].toString() == s.key) child.setProperty ("value", value (s.id), nullptr);
     copy.setProperty ("version", 1, nullptr); copy.setProperty ("preset", presetName, nullptr);
     if (const auto xml = copy.createXml()) copyXmlToBinary (*xml, d);
 }
@@ -145,9 +148,9 @@ void Processor::setStateInformation (const void* d, int size)
     auto tree = ValueTree::fromXml (*xml);
     for (auto child : tree)                                                          // never trust stored numbers
         for (const auto& s : vf::paramSpecs())
-            if (child["id"].toString() == s.key) child.setProperty ("value", vf::sanitise (s.id, (float) child["value"]), nullptr);
+            if (child["id"].toString() == s.key) child.setProperty ("value", child.hasProperty ("value") ? vf::sanitise (s.id, (float) child["value"]) : s.def, nullptr);
     presetName = tree["preset"].toString();
-    state.replaceState (tree);
+    state.replaceState (tree); steps.forget();
     triggerAsyncUpdate();
 }
 }

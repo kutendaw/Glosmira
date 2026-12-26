@@ -32,7 +32,7 @@ TEST_CASE ("Settings survive corruption", "[app]")
 TEST_CASE ("Presets: factory, custom, protection", "[app]")
 {
     Processor p; Presets live ("Live"), plug ("Plugin"); for (auto& s : vf::paramSpecs()) CHECK (p.value (s.id) == Catch::Approx (s.def).margin (0.01)); CHECK (! live.isModified (p));
-    REQUIRE (live.factory().size() == 37); CHECK (plug.factory().size() == 15);
+    REQUIRE (live.factory().size() == 40); CHECK (plug.factory().size() == 18);
     { Processor daw (false); CHECK_FALSE (daw.has (P::funOn)); live.loadFactory (daw, 20); CHECK (daw.value (P::funOn) == 0); plug.loadFactory (daw, 1); CHECK_FALSE (plug.isModified (daw)); }
     for (auto& f : live.factory()) CHECK (tr ("preset." + f.id) != "preset." + f.id);
     for (auto& f : live.factory()) for (auto& kv : f.params.getDynamicObject()->getProperties()) { bool known = false; for (auto& s : vf::paramSpecs()) if (kv.name.toString() == s.key) { known = true; CHECK ((float) kv.value >= s.min); CHECK ((float) kv.value <= s.max); } CAPTURE (kv.name.toString().toStdString()); CHECK (known); }
@@ -77,7 +77,7 @@ TEST_CASE ("Built plug-in in a host: audio, automation, latency, state", "[vst3]
 
 TEST_CASE ("Interface renders in both languages", "[ui]")
 {
-    Processor p; Settings s ("Live"); LiveAudio au (p); Presets ("Live").loadFactory (p, 1); p.prepareToPlay (48000, 512); p.setValue (P::b2Auto, 1); p.setValue (P::b2Gain, -9); p.setValue (P::b2Thr, -34); p.setValue (P::b2Freq, 250);
+    Processor p; Settings s ("Live"); LiveAudio au (p); Presets ("Live").loadFactory (p, 1); p.prepareToPlay (48000, 512); p.setValue (P::b2Auto, 1); p.setValue (P::b2Gain, -9); p.setValue (P::b2Thr, -34); p.setValue (P::b2Freq, 250); p.setValue (P::pitchKey, 9); p.setValue (P::pitchScale, 1); p.setValue (P::harmOn, 1); p.setValue (P::harm2, 5);
     std::vector<float> l (48000 * 3), r; double ph = 0; for (size_t i = 0; i < l.size(); ++i) { const double t = (double) i / 48000; ph += 2 * vf::kPi * 440 * std::pow (2.0, (57.3 + (t > 1.5 ? 3 : 0) + 0.3 * std::sin (34 * t) - 69) / 12) / 48000; l[i] = 0.12f * (float) (std::sin (ph) + 0.6 * std::sin (2 * ph) + 0.4 * std::sin (3 * ph)); } r = l;
     for (auto lang : { "en", "ru" })
     {

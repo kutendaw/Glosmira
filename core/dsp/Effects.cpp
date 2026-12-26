@@ -365,12 +365,14 @@ void Reverb::process (float& l, float& r) noexcept
         ap[i].write (pos, v); x = d + 0.62f * v;
     }
     lfo += lfoInc; if (lfo > (float) (2 * kPi)) lfo -= (float) (2 * kPi);
-    const float mod = (float) (fs * 0.00012) * std::sin (lfo);
+    // Every line drifts at a phase of its own, so no resonance stays in one place and rings.
+    static constexpr float h = 0.70710678f, px[8] = { 1, -h, 0, h, -1, h, 0, -h }, py[8] = { 0, h, -1, h, 0, -h, 1, -h };
+    const float depth = (float) (fs * 0.00025), s = depth * std::sin (lfo), c = depth * std::cos (lfo);
     std::array<float, 8> o; float sum = 0;
     for (size_t i = 0; i < 8; ++i)
     {
         slide (len[i], vel[i], lenTarget[i]);
-        const float v = lerp (line[i], pos - 1, len[i] + ((i & 1) != 0 ? mod : -mod) + 6.0f);
+        const float v = lerp (line[i], pos - 1, len[i] + px[i] * s + py[i] * c + depth + 6.0f);
         state[i] += damp * (v - state[i]);
         gain[i] += glide * (gainTarget[i] - gain[i]);
         o[i] = state[i] * gain[i]; sum += o[i];

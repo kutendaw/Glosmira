@@ -16,7 +16,7 @@ public:
 private:
     void timerCallback() override;
     static constexpr int points = 240;
-    struct Pt { float sung = -1, out = -1; }; std::array<Pt, points> hist {}; int head = 0;
+    struct Pt { float sung = -1, out = -1, back1 = -1, back2 = -1; }; std::array<Pt, points> hist {}; int head = 0;
     float centre = 60; int silent = 1000, message = 0; Processor& proc;
 };
 class EqGraph : public juce::Component, private juce::Timer
@@ -45,10 +45,10 @@ private:
 class MainView : public juce::Component, public Localised, private juce::ChangeListener, private juce::Timer
 {
 public:
-    static constexpr int width = 1340, pluginWidth = 1180, height = 716;
+    static constexpr int width = 1340, pluginWidth = 1180, height = 826;
     MainView (Processor&, Settings&, const juce::String& appName);
     ~MainView() override;
-    void paint (juce::Graphics&) override; void resized() override; void retranslate() override;
+    void paint (juce::Graphics&) override; void resized() override; void retranslate() override; bool keyPressed (const juce::KeyPress&) override;
 private:
     void changeListenerCallback (juce::ChangeBroadcaster*) override; void timerCallback() override;
     void presetMenu(); void colourMenu(); void askName (const juce::String& titleKey, const juce::String& initial, std::function<void (juce::String)>);
@@ -57,10 +57,10 @@ private:
     void selectBand (int);
 
     Look look; Processor& proc; Settings& settings; juce::String app; Presets presets;
-    juce::TextButton presetButton, saveButton, about, language, colour; Switch bypass;
-    Card pitch, eq, deess, comp, sat, doubler, delay, reverb; std::unique_ptr<Card> fun;     // fun: only in Glosmira
+    juce::TextButton presetButton, saveButton, about, language, colour; ArrowButton undo { false }, redo { true }; Switch bypass;
+    Card pitch, eq, deess, comp, sat, doubler, delay, reverb, timbre, harmony; std::unique_ptr<Card> fun;     // fun: only in Glosmira
     const int extra;
-    PitchView pitchView; Choice key, scale, latency; Knob amount, speed, humanize, vibrato, transition;
+    PitchView pitchView; Choice key, scale, latency; Knob amount, speed, humanize, vibrato, transition, size;
     EqGraph graph; Switch hpfOn, lpfOn, bandOn, bandAuto; Knob hpf, lpf, bandF, bandG, bandQ, bandThr; std::array<juce::TextButton, 5> bandButtons;
     juce::OwnedArray<juce::Component> owned;
     Meters meters; Knob inGain, outGain, wet, ceiling; Switch limiter;

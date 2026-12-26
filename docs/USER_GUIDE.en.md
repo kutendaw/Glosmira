@@ -56,7 +56,7 @@ Expected delay with ASIO (**an estimate, not a measurement**: 48 kHz, noise supp
 The real figure depends on the interface and its driver and has not been tested on real hardware yet; the window shows what your driver reports. ASIO is a registered trademark of Steinberg Media Technologies GmbH.
 
 **What you give up:**
-- **No correction:** the voice is not pulled to the notes; key, scale and all knobs of that panel do nothing. EQ, compressor, reverb, fun voices and the rest work.
+- **No correction:** the voice is not pulled to the notes, and voice size does not work either. Harmony works; key and scale serve only it. EQ, compressor, reverb, fun voices and the rest work.
 - **Noise off:** fans, keyboard and room noise are audible.
 - **Fast microphone** takes the whole microphone. Other programs cannot use it directly; choose CABLE Output in the chat. It does not work with every microphone; if it does not start, go back to *WASAPI shared*.
 - **A small buffer** may crackle, especially on a busy computer. If you hear crackling or the *Dropouts* counter grows, choose 4 or 5 ms.
@@ -72,8 +72,94 @@ Insert Glosmira first on the vocal track. Every parameter except the latency mod
 ## Pitch correction
 Set the song's **key** and **scale**, or leave *Chromatic* if unsure. Natural: Amount 70–85 %, Speed 35–55 %, Humanize 25–50 %. Tighter: Amount 100 %, Speed 65–80 %, Humanize 0–15 %. Amount above 100 % turns into a hard, robotic pitch effect. Keep Vibrato at 100 %. It expects a single voice without backing music.
 
+## Harmony
+Backing vocals made from your own voice, in the program and in the plug-in.
+
+1. Choose the **key** and **scale** of the song in the *Pitch Correction* panel. Correction itself may be off. With *Chromatic* the voices keep a fixed distance from you, and some notes will not fit the song.
+2. Switch **Harmony** on and choose what **Voice 1** sings. Start with *Third up*.
+3. Add **Voice 2** if you like, for example *Third down* or *Octave down*.
+4. Set the levels: backing vocals are usually clearly quieter than the lead. The sum gets louder, so switch the **Limiter** on.
+
+| Control | What it does |
+|---|---|
+| Voice 1, Voice 2 | what the added voice sings compared to you; *Off* removes it |
+| Level 1, 2 | how loud it is |
+| Width | moves the first voice left and the second right |
+| Humanize | a little pitch drift, as with real singers |
+
+Harmony does not add delay to your own voice: the backing voices simply come in a few hundredths of a second later, as people do. Their notes appear as pale lines in the pitch display. Their consonants are quieter on purpose. The module expects one singing voice: talking, noise and music from speakers give odd results. Ready-made examples: the presets *Vocal with Backing* and *Trio*.
+
+## Voice size
+The **Size** knob changes how big the speaker seems while the note stays the same. Left is bigger and darker, right is smaller and brighter, 0 % changes nothing. Up to about ±40 % sounds natural; beyond that it becomes a special effect. It adds no delay and is not available with *No correction*. Hissing consonants are not changed. Ready-made example: the preset *Bigger Voice*.
+
+## Undo and redo
+The arrows at the top left, next to *i*, undo and redo your changes, up to 100 steps; Ctrl+Z and Ctrl+Y work too. Choosing a preset is one step and can be undone. *Bypass* and DAW automation are not steps. The steps are not kept when the program closes. With two microphones, each has its own.
+
 ## Equaliser
 The live spectrum of the voice (after the EQ) moves behind the curve. **Auto** makes a band dynamic: it works only while its own range is louder than *Threshold*, and *Gain* is the most it may do. Example: 250 Hz, −6 dB, Auto removes boom on loud low notes and leaves soft ones alone. The pale line is the limit, the bright one is what happens now, the orange dot moves with the voice.
+
+## Effects
+Order: pitch correction, voice size and harmony → fun voices (Glosmira only) → equaliser → de-esser → compressor → saturation → doubler → delay → reverb → dry/wet → output → limiter. Each one is switched on separately.
+
+| Effect | In plain words | When to use it |
+|---|---|---|
+| **Voice size** | makes the voice bigger or smaller without changing the note | you want to sound weightier or younger |
+| **Harmony** | adds one or two backing voices made from your own | choruses, karaoke, covers |
+| **Equalizer** | makes some frequencies louder and others quieter | the voice booms, sounds dull or too harsh |
+| **De-Esser** | softens sharp "s", "sh" and "ts" sounds | sibilants hurt the ear |
+| **Compressor** | evens out the volume: loud parts become quieter | you go from shouting to whispering; the voice gets lost in the music |
+| **Saturation** | adds overtones, from slight warmth to clear distortion | the voice sounds thin or too clean |
+| **Doubler** | adds two quiet copies of the voice, left and right | you want a wide, full sound |
+| **Delay** | echo: the voice repeats after a set time | singing and special effects |
+| **Reverb** | gives a sense of space, from a room to a hall | the voice sounds too dry |
+| **Limiter** | keeps the sound below the *Ceiling* | best left on all the time |
+
+For talking in a chat, the equaliser, de-esser and compressor are usually enough. Echo and reverb make speech harder to understand.
+
+### Effect controls
+The program shows a hint too when you point at a control. Double-click a control to reset it; you can also type a value.
+
+**De-Esser**
+- **Frequency:** sibilants are looked for above it. Start at 6 kHz.
+- **Threshold:** how loud they must be before the effect acts. Lower means more often.
+- **Reduction:** the most they are turned down. If you start to lisp, use less.
+- **Intensity:** how sharply the effect reacts.
+
+**Compressor**
+- **Threshold:** everything louder than this is compressed.
+- **Ratio:** how strongly. 3:1 is moderate, 8:1 and more is very dense.
+- **Attack:** how fast compression starts. Too fast makes the voice lifeless.
+- **Release:** how fast it lets go. If the volume audibly pumps, raise it.
+- **Knee:** higher makes the start of compression softer and less noticeable.
+- **Makeup:** restores the loudness lost to compression. It raises background noise along with the voice.
+
+**Saturation**
+- **Drive:** the strength of the effect.
+- **Harmonics:** higher gives a warmer colour.
+- **Level:** the volume after the effect.
+
+**Doubler** (audible in stereo only)
+- **Level:** how loud the copies are.
+- **Width:** how far they are spread left and right.
+- **Detune:** higher sounds more like several singers.
+
+**Delay** (an echo; not the *Latency* list of the pitch correction)
+- **Time:** the pause between repeats.
+- **Tempo sync** and **Division:** repeats in time with the song. The tempo comes from the DAW; the standalone program has none and uses milliseconds.
+- **Feedback:** higher makes the echo last longer.
+- **Mix:** how much echo is added.
+
+**Reverb**
+- **Room size:** the size of the space.
+- **Decay:** how many seconds the tail lasts.
+- **Pre-delay:** a pause before the reverb that keeps words clear.
+- **Damping:** higher makes the tail darker and softer.
+- **Mix:** how much reverb is added. Start at 10–15 %.
+
+**Levels**
+- **Input** and **Output:** the volume before and after processing.
+- **Dry/Wet:** 0 % is the original voice, 100 % the fully processed one.
+- **Limiter** and **Ceiling:** the loudest level allowed at the output.
 
 ## Presets
 The program starts neutral. An asterisk marks modified settings. Factory presets cannot be overwritten; *Restore factory values* undoes changes. The plugin and Live keep separate lists; use *Copy to…* or export/import to exchange presets.

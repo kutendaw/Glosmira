@@ -71,7 +71,16 @@ private:
     vf::P id; juce::Label label; juce::StringArray items;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> att;
 };
-/** Rounded panel with a title, an on/off switch and an optional gain-reduction strip. */
+/** Round arrow, back or forward. */
+class ArrowButton : public juce::Button
+{
+public:
+    explicit ArrowButton (bool isForward) : Button (isForward ? "redo" : "undo"), forward (isForward) {}
+    void paintButton (juce::Graphics&, bool, bool) override;
+private:
+    const bool forward;
+};
+/** Rounded panel with a title, an optional on/off switch (`P::count` = none) and an optional gain-reduction strip. */
 class Card : public juce::Component, public Localised, private juce::Timer
 {
 public:
@@ -79,9 +88,12 @@ public:
     void paint (juce::Graphics&) override; void resized() override; void retranslate() override { repaint(); }
     juce::Rectangle<int> content() const { return getLocalBounds().reduced (10).withTrimmedTop (30); }
     void addGrid (std::vector<juce::Component*>, int columns);
+    /** Low, wide card: title, switch and a hint on the left, controls in one row. */
+    void addRow (std::vector<juce::Component*>, int titleWidth);
+    void setHint (const juce::String& s) { if (hint != s) { hint = s; repaint(); } }
 private:
     void timerCallback() override;
     juce::String title; Switch on; std::atomic<float>* gr; float shown = 0;
-    std::vector<juce::Component*> grid; int cols = 2;
+    std::vector<juce::Component*> grid; int cols = 2, side = 0; juce::String hint; const bool hasSwitch;
 };
 }

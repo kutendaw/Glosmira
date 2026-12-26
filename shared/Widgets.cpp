@@ -67,6 +67,14 @@ void Look::drawToggleButton (Graphics& g, ToggleButton& b, bool over, bool)
     if (b.getButtonText().isNotEmpty()) { g.setColour (col::text.withAlpha (b.isEnabled() ? 1.0f : 0.5f)); g.setFont (font (14)); g.drawFittedText (b.getButtonText(), r.withTrimmedLeft (4).toNearestInt(), Justification::centredLeft, 2, 0.8f); }
 }
 
+void ArrowButton::paintButton (Graphics& g, bool over, bool down)
+{
+    const auto r = getLocalBounds().toFloat().reduced (0.5f); g.setColour (col::line.brighter (down ? 0.25f : over && isEnabled() ? 0.12f : 0.0f)); g.fillRoundedRectangle (r, 4); if (hasKeyboardFocus (false)) { g.setColour (col::accent); g.drawRoundedRectangle (r, 4, 1); }
+    const auto c = r.getCentre(); Path p, head;
+    p.startNewSubPath (-6, -2.5f); p.lineTo (2, -2.5f); p.cubicTo (7, -2.5f, 7, 5, 2, 5); p.lineTo (-3, 5); head.addTriangle (-9, -2.5f, -4, -6.5f, -4, 1.5f);
+    const auto t = AffineTransform::scale (forward ? -1.0f : 1.0f, 1).translated (c.x + (forward ? -1.0f : 1.0f), c.y); g.setColour (col::text.withAlpha (isEnabled() ? 1.0f : 0.3f)); g.strokePath (p, PathStrokeType (1.8f), t); g.fillPath (head, t);
+}
+
 void retranslateTree (Component& c)
 {
     if (auto* l = dynamic_cast<Localised*> (&c)) l->retranslate();
@@ -118,13 +126,21 @@ void Choice::retranslate()
 void Choice::resized() { auto r = getLocalBounds(); label.setBounds (r.removeFromTop (17)); box.setBounds (r.removeFromTop (26)); }
 
 //==============================================================================
-Card::Card (Processor& p, String t, P onP, std::atomic<float>* red) : title (std::move (t)), on (p, onP, {}, false), gr (red)
+Card::Card (Processor& p, String t, P onP, std::atomic<float>* red) : title (std::move (t)), on (p, onP == P::count ? P::bypass : onP, {}, false), gr (red), hasSwitch (onP != P::count)
 {
-    addAndMakeVisible (on); if (gr != nullptr) startTimerHz (30);
+    if (hasSwitch) addAndMakeVisible (on); if (gr != nullptr) startTimerHz (30);
 }
 void Card::addGrid (std::vector<Component*> c, int columns) { grid = std::move (c); cols = columns; for (auto* x : grid) addAndMakeVisible (x); }
+void Card::addRow (std::vector<Component*> c, int titleWidth) { side = titleWidth; addGrid (std::move (c), 1); }
 void Card::resized()
 {
+    if (side > 0)
+    {
+        on.setBounds (12, 38, 36, 22); auto r = getLocalBounds().reduced (8).withTrimmedLeft (side - 8); constexpr int wide = 128; int lists = 0; for (auto* x : grid) lists += dynamic_cast<Choice*> (x) != nullptr;
+        const int w = (r.getWidth() - lists * wide) / jmax (1, (int) grid.size() - lists);
+        for (auto* x : grid) if (dynamic_cast<Choice*> (x) != nullptr) x->setBounds (r.removeFromLeft (wide).withSizeKeepingCentre (wide - 10, 46)); else x->setBounds (r.removeFromLeft (w).reduced (2, 0));
+        return;
+    }
     on.setBounds (getWidth() - 46, 10, 36, 22); if (grid.empty()) return;
     const auto r = content(); const int rows = ((int) grid.size() + cols - 1) / cols, w = r.getWidth() / cols, h = jmin (92, r.getHeight() / rows);
     for (int i = 0; i < (int) grid.size(); ++i)
@@ -137,7 +153,8 @@ void Card::resized()
 void Card::paint (Graphics& g)
 {
     g.setColour (col::card); g.fillRoundedRectangle (getLocalBounds().toFloat(), 8);
-    g.setColour (col::text); g.setFont (Look::font (15, true)); g.drawFittedText (tr (title), 12, 8, getWidth() - 62, 24, Justification::centredLeft, 1, 0.75f);
+    g.setColour (col::text); g.setFont (Look::font (15, true)); g.drawFittedText (tr (title), 12, 8, side > 0 ? side - 16 : getWidth() - 62, 24, Justification::centredLeft, 1, 0.75f);
+    if (side > 0) { const int top = hasSwitch ? 62 : 34; g.setColour (col::dim); g.setFont (Look::font (12)); g.drawFittedText (hint, 12, top, side - 18, getHeight() - top - 6, Justification::topLeft, hasSwitch ? 2 : 4, 0.85f); }
     if (gr != nullptr)
     {
         const Rectangle<float> bar (12, 33, (float) getWidth() - 24, 3); g.setColour (col::line); g.fillRoundedRectangle (bar, 1.5f);

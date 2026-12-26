@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // JUCE adapter around the shared engine. The plug-in is this class; Glosmira owns one too.
 #pragma once
+#include "Steps.h"
 #include "engine/VocalEngine.h"
 #include <juce_audio_processors/juce_audio_processors.h>
 
@@ -25,6 +26,7 @@ public:
     /** Direct stereo entry used by Glosmira. */
     void processStereo (float* l, float* r, int n, double bpm, bool forceBypass = false) noexcept;
 
+    Steps steps { *this };                            // undo and redo
     juce::String presetName;                                // shown in the UI, stored with the state
 
     const juce::String getName() const override { return "Glosmira"; }

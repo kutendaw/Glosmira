@@ -9,13 +9,18 @@ using namespace juce; using vf::P;
 static constexpr const char* noteNames[] = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
 
 //============================================================================== Pitch display
+/** 0 = nothing follows the pitch, 1 = something does, 2 = correction is on but the chosen mode has none. */
+static int listening (const Processor& p)
+{
+    const bool none = p.value (P::latencyMode) > 1.5f; if (p.value (P::harmOn) > 0.5f || (! none && (p.value (P::pitchOn) > 0.5f || p.value (P::formant) != 0))) return 1; return none ? 2 : 0;
+}
 PitchView::PitchView (Processor& p) : proc (p) { setOpaque (true); startTimerHz (40); }
 void PitchView::timerCallback()
 {
     const auto& t = proc.engine.telemetry; const float s = t.sungNote.load(), o = s > 0 ? s + t.shift.load() : -1;
-    const int state = proc.value (P::latencyMode) > 1.5f ? 2 : proc.value (P::pitchOn) > 0.5f ? 1 : 0; if (std::exchange (message, state) != state) repaint();
+    const int state = listening (proc); if (std::exchange (message, state) != state) repaint();
     if (s <= 0) { if (++silent == points) { hist.fill ({}); repaint(); } if (silent >= points) return; } else silent = 0;
-    hist[(size_t) head] = { s, o }; head = (head + 1) % points;
+    hist[(size_t) head] = { s, o, s > 0 ? t.harmony[0].load() : -1, s > 0 ? t.harmony[1].load() : -1 }; head = (head + 1) % points;
     if (o > 0) { const float d = o - centre; if (std::abs (d) > 12) centre = o; else centre += (std::abs (d) > 3 ? 0.12f : 0.01f) * d; }
     repaint();
 }
@@ -43,9 +48,9 @@ void PitchView::paint (Graphics& g)
         }
         g.setColour (c); g.strokePath (p, PathStrokeType (w, PathStrokeType::curved, PathStrokeType::rounded));
     };
-    draw (&Pt::sung, col::sung.withAlpha (0.8f), 1.5f); draw (&Pt::out, col::accent, 2.5f); g.restoreState();
+    draw (&Pt::back1, col::text.withAlpha (0.35f), 1.5f); draw (&Pt::back2, col::text.withAlpha (0.35f), 1.5f); draw (&Pt::sung, col::sung.withAlpha (0.8f), 1.5f); draw (&Pt::out, col::accent, 2.5f); g.restoreState();
     g.setFont (Look::font (13));
-    if (silent >= points) { g.setColour (col::dim); g.drawFittedText (tr (proc.value (P::latencyMode) > 1.5f ? "pitch.noLatency" : proc.value (P::pitchOn) > 0.5f ? "pitch.idle" : "pitch.off"), getLocalBounds().withTrimmedLeft (40).reduced (10), Justification::centred, 2); }
+    if (silent >= points) { g.setColour (col::dim); g.drawFittedText (tr (message == 2 ? "pitch.noLatency" : message == 1 ? "pitch.idle" : "pitch.off"), getLocalBounds().withTrimmedLeft (40).reduced (10), Justification::centred, 2); }
     else
     {
         auto top = getLocalBounds().reduced (8, 5).removeFromTop (18); g.setColour (col::accent); g.drawText (tr ("pitch.corrected"), top.removeFromRight (130), Justification::centredRight);
@@ -175,15 +180,15 @@ void Meters::paint (Graphics& g)
 MainView::MainView (Processor& p, Settings& s, const String& appName)
     : proc (p), settings (s), app (appName), presets (appName), bypass (p, P::bypass),
       pitch (p, "section.pitch", P::pitchOn), eq (p, "section.eq", P::eqOn), deess (p, "section.deesser", P::deessOn, &p.engine.telemetry.deessGr),
-      comp (p, "section.compressor", P::compOn, &p.engine.telemetry.compGr), sat (p, "section.saturation", P::satOn), doubler (p, "section.doubler", P::doublerOn), delay (p, "section.delay", P::delayOn), reverb (p, "section.reverb", P::reverbOn), extra (p.has (P::funOn) ? width - pluginWidth : 0),
+      comp (p, "section.compressor", P::compOn, &p.engine.telemetry.compGr), sat (p, "section.saturation", P::satOn), doubler (p, "section.doubler", P::doublerOn), delay (p, "section.delay", P::delayOn), reverb (p, "section.reverb", P::reverbOn), timbre (p, "section.timbre", P::count), harmony (p, "section.harmony", P::harmOn), extra (p.has (P::funOn) ? width - pluginWidth : 0),
       pitchView (p), key (p, P::pitchKey), scale (p, P::pitchScale), latency (p, P::latencyMode),
-      amount (p, P::pitchAmount), speed (p, P::pitchSpeed), humanize (p, P::pitchHumanize), vibrato (p, P::pitchVibrato), transition (p, P::pitchTransition),
+      amount (p, P::pitchAmount), speed (p, P::pitchSpeed), humanize (p, P::pitchHumanize), vibrato (p, P::pitchVibrato), transition (p, P::pitchTransition), size (p, P::formant),
       graph (p), hpfOn (p, P::hpfOn), lpfOn (p, P::lpfOn), bandOn (p, P::b2On, "bandOn"), bandAuto (p, P::b2Auto, "bandAuto"), hpf (p, P::hpfFreq), lpf (p, P::lpfFreq), bandF (p, P::b2Freq, "bandFreq"), bandG (p, P::b2Gain, "bandGain"), bandQ (p, P::b2Q, "bandQ"), bandThr (p, P::b2Thr, "bandThr"),
       meters (p), inGain (p, P::inputGain), outGain (p, P::outputGain), wet (p, P::dryWet), ceiling (p, P::limiterCeiling), limiter (p, P::limiterOn)
 {
     Theme::get().set (settings.get ("theme").toString()); Theme::get().addChangeListener (this); look.refresh(); setLookAndFeel (&look);
     const auto saved = settings.get ("language").toString(); Strings::get().setLanguage (saved.isNotEmpty() ? saved : Strings::systemLanguage()); Strings::get().addChangeListener (this);
-    for (Component* c : std::initializer_list<Component*> { &presetButton, &saveButton, &about, &language, &colour, &bypass, &pitch, &eq, &deess, &comp, &sat, &doubler, &delay, &reverb, &meters, &inGain, &outGain, &wet, &ceiling, &limiter }) addAndMakeVisible (c);
+    for (Component* c : std::initializer_list<Component*> { &presetButton, &saveButton, &about, &language, &colour, &undo, &redo, &bypass, &pitch, &eq, &timbre, &harmony, &deess, &comp, &sat, &doubler, &delay, &reverb, &meters, &inGain, &outGain, &wet, &ceiling, &limiter }) addAndMakeVisible (c);
     for (Component* c : std::initializer_list<Component*> { &pitchView, &key, &scale, &latency, &amount, &speed, &humanize, &vibrato, &transition }) pitch.addAndMakeVisible (c);
     for (Component* c : std::initializer_list<Component*> { &graph, &hpfOn, &lpfOn, &bandOn, &bandAuto, &hpf, &lpf, &bandF, &bandG, &bandQ, &bandThr }) eq.addAndMakeVisible (c);
     for (int b = 0; b < 5; ++b) { auto& t = bandButtons[(size_t) b]; t.setButtonText (String (b + 1)); t.onClick = [this, b] { selectBand (b); }; eq.addAndMakeVisible (t); }
@@ -191,6 +196,8 @@ MainView::MainView (Processor& p, Settings& s, const String& appName)
     bandAuto.onClick = [this] { if (bandAuto.getToggleState() && std::abs (proc.value (bandParam (graph.selected, 2))) < 0.5f) proc.setValue (bandParam (graph.selected, 2), -6); };
     graph.onSelect = [this] (int b) { selectBand (b); };
     const auto knob = [this] (P id) -> Component* { return owned.add (new Knob (proc, id)); };
+    timbre.addRow ({ &size }, 128);
+    harmony.addRow ({ owned.add (new Choice (proc, P::harm1)), knob (P::harm1Level), owned.add (new Choice (proc, P::harm2)), knob (P::harm2Level), knob (P::harmWidth), knob (P::harmHuman) }, 128);
     deess.addGrid ({ knob (P::deessFreq), knob (P::deessThreshold), knob (P::deessReduction), knob (P::deessIntensity) }, 2);
     comp.addGrid ({ knob (P::compThreshold), knob (P::compRatio), knob (P::compAttack), knob (P::compRelease), knob (P::compKnee), knob (P::compMakeup) }, 2);
     sat.addGrid ({ knob (P::satDrive), knob (P::satHarmonics), knob (P::satLevel) }, 1);
@@ -202,13 +209,15 @@ MainView::MainView (Processor& p, Settings& s, const String& appName)
     saveButton.onClick = [this] { if (proc.presetName.isEmpty() || proc.presetName.startsWith ("factory:")) saveAs(); else store (proc.presetName); };
     about.onClick = [this] { notify ("about.text"); }; colour.onClick = [this] { colourMenu(); };
     language.onClick = [this] { auto& t = Strings::get(); t.setLanguage (t.language() == "ru" ? "en" : "ru"); };
-    selectBand (1); setSize (pluginWidth + extra, height); retranslateTree (*this); startTimerHz (4);
+    undo.onClick = [this] { proc.steps.undo(); timerCallback(); }; redo.onClick = [this] { proc.steps.redo(); timerCallback(); };
+    setWantsKeyboardFocus (true); selectBand (1); setSize (pluginWidth + extra, height); retranslateTree (*this); startTimerHz (4);
 }
-MainView::~MainView() { Strings::get().removeChangeListener (this); Theme::get().removeChangeListener (this); dialog.reset(); setLookAndFeel (nullptr); }
+MainView::~MainView() { proc.steps.abandon(); Strings::get().removeChangeListener (this); Theme::get().removeChangeListener (this); dialog.reset(); setLookAndFeel (nullptr); }
 void MainView::changeListenerCallback (ChangeBroadcaster*) { settings.set ("language", Strings::get().language()); settings.set ("theme", Theme::get().current()); settings.save(); look.refresh(); sendLookAndFeelChange(); retranslateTree (*this); repaint(); }
 void MainView::retranslate()
 {
-    about.setButtonText ("i"); about.setTooltip (tr ("about.tip")); about.setTitle (tr ("about.tip")); saveButton.setButtonText (tr ("preset.save")); language.setButtonText (Strings::get().language() == "ru" ? "EN" : "RU"); language.setTooltip (tr ("button.language")); colour.setButtonText (tr ("button.colour")); colour.setTooltip (tr ("tip.colour")); presetButton.setTooltip (tr ("preset.tip")); timerCallback();
+    about.setButtonText ("i"); about.setTooltip (tr ("about.tip")); about.setTitle (tr ("about.tip")); saveButton.setButtonText (tr ("preset.save")); language.setButtonText (Strings::get().language() == "ru" ? "EN" : "RU"); language.setTooltip (tr ("button.language")); colour.setButtonText (tr ("button.colour")); colour.setTooltip (tr ("tip.colour")); presetButton.setTooltip (tr ("preset.tip"));
+    undo.setTooltip (tr ("button.undo")); undo.setTitle (tr ("button.undo")); redo.setTooltip (tr ("button.redo")); redo.setTitle (tr ("button.redo")); timerCallback();
 }
 void MainView::colourMenu()
 {
@@ -220,7 +229,19 @@ void MainView::colourMenu()
     }
     m.showMenuAsync (PopupMenu::Options().withTargetComponent (colour), [ids] (int r) { if (r > 0) Theme::get().set (ids[r - 1]); });
 }
-void MainView::timerCallback() { presetButton.setButtonText (presets.displayName (proc)); }
+void MainView::timerCallback()
+{
+    presetButton.setButtonText (presets.displayName (proc)); undo.setEnabled (proc.steps.canUndo()); redo.setEnabled (proc.steps.canRedo());
+    const bool none = proc.value (P::latencyMode) > 1.5f; size.setEnabled (! none); timbre.setHint (tr (none ? "timbre.off" : "timbre.hint"));
+    const int k = roundToInt (proc.value (P::pitchKey)), s = roundToInt (proc.value (P::pitchScale)); harmony.setHint (s == 2 ? tr ("harmony.needKey") : String (noteNames[k]) + ", " + tr (s == 0 ? "choice.Major" : "choice.Minor").toLowerCase());
+}
+/** The letters are matched by key, so the shortcuts also work in the Russian layout. */
+bool MainView::keyPressed (const KeyPress& k)
+{
+    const auto m = k.getModifiers(); if (! m.isCommandDown() || m.isAltDown()) return false; const int c = k.getKeyCode(); const auto is = [c] (std::initializer_list<int> l) { return std::find (l.begin(), l.end(), c) != l.end(); };
+    const bool z = is ({ 'z', 'Z', 0x44f, 0x42f }), y = is ({ 'y', 'Y', 0x43d, 0x41d }); if (! z && ! y) return false;
+    if (y || m.isShiftDown()) proc.steps.redo(); else proc.steps.undo(); timerCallback(); return true;
+}
 void MainView::selectBand (int b)
 {
     graph.selected = b; graph.repaint(); for (int i = 0; i < 5; ++i) bandButtons[(size_t) i].setToggleState (i == b, dontSendNotification);
@@ -230,11 +251,13 @@ void MainView::paint (Graphics& g)
 {
     g.fillAll (col::back); g.setFont (Look::font (22, true)); g.setColour (col::text); g.drawText ("Glos", 14, 8, 60, 34, Justification::centredLeft);
     g.setColour (col::accent); g.drawText ("mira", 14 + (int) GlyphArrangement::getStringWidth (Look::font (22, true), "Glos"), 8, 70, 34, Justification::centredLeft);
-    g.setColour (col::card); g.fillRoundedRectangle (1022 + extra, 50, 148, 656, 8);
+    g.setColour (col::card); g.fillRoundedRectangle (1022 + extra, 50, 148, 766, 8);
 }
 void MainView::resized()
 {
     about.setBounds (120, 13, 24, 24); presetButton.setBounds (380 + extra / 2, 11, 330, 28); saveButton.setBounds (718 + extra / 2, 11, 110, 28); bypass.setBounds (908 + extra, 11, 120, 28); colour.setBounds (1036 + extra, 11, 78, 28); language.setBounds (1122 + extra, 11, 48, 28);
+    undo.setBounds (154, 11, 32, 28); redo.setBounds (190, 11, 32, 28);
+    timbre.setBounds (10, 386, 226, 100); harmony.setBounds (244, 386, 768 + extra, 100);
     pitch.setBounds (10, 50, 570 + extra / 2, 326); eq.setBounds (590 + extra / 2, 50, 422 + extra / 2, 326);
     { auto r = pitch.content(); pitchView.setBounds (r.removeFromTop (140)); r.removeFromTop (6); auto row = r.removeFromTop (46); const int w = row.getWidth() / 3;
       key.setBounds (row.removeFromLeft (w).withTrimmedRight (8)); scale.setBounds (row.removeFromLeft (w).withTrimmedRight (8)); latency.setBounds (row);
@@ -242,10 +265,10 @@ void MainView::resized()
     { auto r = eq.content(); graph.setBounds (r.removeFromTop (150)); r.removeFromTop (6); auto row = r.removeFromTop (26); hpfOn.setBounds (row.removeFromLeft (112)); lpfOn.setBounds (row.removeFromLeft (118));
       for (auto& b : bandButtons) b.setBounds (row.removeFromLeft (row.getWidth() > 90 ? 32 : 30).reduced (2, 1)); 
       r.removeFromTop (4); const int k = r.getWidth() / 5; hpf.setBounds (r.removeFromLeft (k)); lpf.setBounds (r.removeFromLeft (k)); auto top = r.removeFromTop (22); bandOn.setBounds (top.removeFromLeft (top.getWidth() / 2).withTrimmedLeft (6)); bandAuto.setBounds (top.withTrimmedLeft (6)); const int k4 = r.getWidth() / 4; for (auto* x : { &bandF, &bandG, &bandQ, &bandThr }) x->setBounds (r.removeFromLeft (k4)); }
-    int x = 10; const auto place = [&x] (Card& c, int w) { c.setBounds (x, 386, w, 320); x += w + 8; };
+    int x = 10; const auto place = [&x] (Card& c, int w) { c.setBounds (x, 496, w, 320); x += w + 8; };
     if (fun != nullptr) { place (deess, 170); place (comp, 180); place (sat, 114); place (doubler, 108); place (*fun, 182); place (delay, 180); place (reverb, 180); }
     else { place (deess, 176); place (comp, 186); place (sat, 114); place (doubler, 114); place (delay, 186); place (reverb, 186); }
-    Rectangle<int> r (1030 + extra, 58, 132, 640); meters.setBounds (r.removeFromTop (228)); r.removeFromTop (6);
+    Rectangle<int> r (1030 + extra, 58, 132, 750); meters.setBounds (r.removeFromTop (338)); r.removeFromTop (6);
     for (auto* k : { &inGain, &outGain, &wet }) k->setBounds (r.removeFromTop (90)); limiter.setBounds (r.removeFromTop (28)); ceiling.setBounds (r.removeFromTop (90));
 }
 
